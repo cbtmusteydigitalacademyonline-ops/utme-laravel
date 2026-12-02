@@ -1,4 +1,2 @@
 User-agent: *
-Disallow: /api/
-
-Sitemap: https://cbt.musteydigitalacademy.online/sitemap.xml
+Disallow:
