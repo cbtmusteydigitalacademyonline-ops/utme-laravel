@@ -69,3 +69,8 @@ Route::middleware('auth:sanctum')->group(function () {
 Route::get('/config', [App\Http\Controllers\ConfigController::class, 'show']);
 
 Route::post('/auth/google', [App\Http\Controllers\GoogleAuthController::class, 'login']);
+
+Route::middleware('auth:sanctum')->group(function () {
+    Route::get('/offline/pack', [App\Http\Controllers\OfflineController::class, 'pack'])->middleware('throttle:20,1');
+    Route::post('/offline/sync', [App\Http\Controllers\OfflineController::class, 'sync'])->middleware('throttle:30,1');
+});
